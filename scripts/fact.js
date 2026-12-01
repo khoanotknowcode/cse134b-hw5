@@ -43,6 +43,7 @@ class FactPanel extends HTMLElement {
 
         this.content = document.createElement('p');
         this.status = document.createElement('p');
+        this.status.setAttribute('role', 'status');
         this.currentIndex = this.getRandomIndex();
         this.render();
 
