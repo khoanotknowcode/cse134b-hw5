@@ -35,6 +35,7 @@ class FactPanel extends HTMLElement {
             this.hasAttribute('compact') && words.length > 10 
             ? words.splice(0,10).join(' ') + '...' : detail;
         this.status.textContent = `Fact ${this.currentIndex + 1} of ${this.facts.length}`;
+        this.status.hidden = this.hasAttribute('compact');
     }
 
     connectedCallback() {
