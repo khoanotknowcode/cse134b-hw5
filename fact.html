@@ -25,18 +25,13 @@
     </script>
     <link rel="icon" href="images/logo.png">
     <link rel="stylesheet" href="styles/style.css">
-    <!-- Add facts design -->
+    <link rel="stylesheet" href="styles/fact.css">
+    <link rel="stylesheet" href="styles/fact-panel.css">
     <link rel="stylesheet" href="styles/theme-switch.css">
     <script src="scripts/theme.js" defer></script>
+    <script src="scripts/fact-panel.js" defer></script>
     <script src="scripts/fact.js" defer></script>
     <!-- Hide theme toggle when JS is off -->
-    <noscript>
-        <style>
-            li:has(> #theme) {
-                display: none; 
-            }
-        </style>
-    </noscript>
 </head>
 <body>
     <header>
@@ -47,7 +42,7 @@
                 <li><a href="experience.html">Experiences</a></li>
                 <li><a href="project.html">Projects</a></li>
                 <li><a href="contact.html">Contact Me</a></li>
-                <li><a href="facts.html"><b>Facts</b></a></li>
+                <li><a href="fact.html"><b>Facts</b></a></li>
                 <li><button id="theme" type="button">
                     <svg xmlns="http://www.w3.org/2000/svg" 
                     width="1rem" height="1rem" viewBox="0 0 24 24" 
@@ -73,18 +68,33 @@
         </nav>
     </header>
     <main>
-        <fact-panel id="fact" compact></fact-panel>
-        <button id="toggle-compact">Compact</button>
+        <!-- Hide theme toggle when JS is off -->
+        <noscript>
+            <style>
+                main noscript {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: var(--space-md);
+                }
 
-        <script>
-            const panel = document.querySelector('fact-panel');
-            const buttonCompact = document.getElementById('toggle-compact');
+                main h2 {
+                    font-size: var(--font-size-x-md);
+                }
 
-            buttonCompact.addEventListener('click', () => {
-                // Switch on/off when the button is clicked
-                panel.toggleAttribute('compact');
-            });
-        </script>
+                li:has(> #theme) {
+                    display: none; 
+                }
+                
+                main #toggle-compact {
+                    display: none;
+                }
+            </style>
+            <h1>Heh? Where is my script? =&lpar;&lpar;</h1>
+            <h2>Enable JavaScript to load live useless facts!</h2>
+        </noscript>
+        <fact-panel id="fact"></fact-panel>
+        <button id="toggle-compact" aria-pressed="false">Compact</button>
     </main>
     <footer>
         <p>&copy; 2026 Khoa Le</p>

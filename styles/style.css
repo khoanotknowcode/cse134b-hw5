@@ -19,6 +19,7 @@ img {
     --font-size-sm: 0.5rem;
     --font-size-sm-md: 0.75rem;
     --font-size-md: 1rem;
+    --font-size-x-md: 1.25rem;
     --font-size-lg: 2rem;
     --space-x-sm: 0.25rem;
     --space-sm: 0.5rem;
@@ -27,7 +28,9 @@ img {
     --space-lg-md: 1.75rem;
     --space-lg: 2rem;
     --space-x-lg: 3rem;
+    --border-size-sm: 2px;
     --border-size: 3px;
+    --border-radius-md: 0.5rem;
 }
 
 :root[data-theme="dark"] {
@@ -98,6 +101,11 @@ header {
 
 main {
     flex: 1;
+}
+
+fact-panel {
+    --panel-background: var(--main-bg-color, white);
+    --panel-accent: var(--main-accent-color, skyblue);
 }
 
 footer {
