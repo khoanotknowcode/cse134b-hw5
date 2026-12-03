@@ -3,3 +3,5 @@
 .env
 links.txt
 sample.json
+node_modules/
+_site/
